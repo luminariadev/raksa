@@ -12,6 +12,7 @@ Unifying network, host, web, DevSecOps, IoC/malware, and SIEM defenses (**152 bu
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/go-1.24%2B-00ADD8.svg)](go.mod)
 [![M8ven Score](https://m8ven.ai/badge/mcp/luminariadev/raksa)](https://m8ven.ai/mcp/luminariadev/raksa)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/luminariadev/raksa/badge)](https://scorecard.dev/viewer/?uri=github.com/luminariadev/raksa)
 [![MCP Tools](https://img.shields.io/badge/MCP-61%20tools-6f42c1.svg)](docs/ARCHITECTURE.md)
 [![Web UI](https://img.shields.io/badge/Web%20UI-embedded%203--panel-0ea5e9.svg)](docs/ARCHITECTURE.md)
 [![Desktop](https://img.shields.io/badge/Desktop-Tauri%20v2-1f6feb.svg)](desktop/README.md)
