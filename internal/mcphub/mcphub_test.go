@@ -38,7 +38,10 @@ func TestMCPHubCatalogAndHandshake(t *testing.T) {
 
 	var listResp struct {
 		Result struct {
-			Tools []any `json:"tools"`
+			Tools []struct {
+				Name        string          `json:"name"`
+				Annotations map[string]bool `json:"annotations"`
+			} `json:"tools"`
 		} `json:"result"`
 	}
 	if err := json.Unmarshal([]byte(lines[1]), &listResp); err != nil {
@@ -46,6 +49,27 @@ func TestMCPHubCatalogAndHandshake(t *testing.T) {
 	}
 	if len(listResp.Result.Tools) != 61 {
 		t.Fatalf("tools/list returned %d tools, want 61", len(listResp.Result.Tools))
+	}
+	for _, tool := range listResp.Result.Tools {
+		wantReadOnly := tool.Name != "hostguard_fim_snapshot" && tool.Name != "siem_check_suppression" && tool.Name != "siem_triage_case"
+		wantIdempotent := tool.Name != "siem_check_suppression" && tool.Name != "siem_triage_case"
+		wantOpenWorld := tool.Name == "webshield_audit_headers" ||
+			tool.Name == "pipeguard_scan_deps" ||
+			tool.Name == "pipeguard_scan_repo" ||
+			tool.Name == "pipeguard_scan_image" ||
+			tool.Name == "iocscan_scan_path" ||
+			tool.Name == "iocscan_check_hash"
+		for key, want := range map[string]bool{
+			"readOnlyHint":    wantReadOnly,
+			"destructiveHint": false,
+			"idempotentHint":  wantIdempotent,
+			"openWorldHint":   wantOpenWorld,
+		} {
+			got, ok := tool.Annotations[key]
+			if !ok || got != want {
+				t.Fatalf("tool %s annotation %s = (%v, %v), want (%v, true)", tool.Name, key, got, ok, want)
+			}
+		}
 	}
 
 	if !strings.Contains(lines[2], "Reconnaissance") {

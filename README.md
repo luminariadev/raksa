@@ -11,6 +11,7 @@ Unifying network, host, web, DevSecOps, IoC/malware, and SIEM defenses (**152 bu
 [![Release Tag](https://img.shields.io/github/v/release/luminariadev/raksa)](https://github.com/luminariadev/raksa/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/go-1.24%2B-00ADD8.svg)](go.mod)
+[![Go Report Card](https://goreportcard.com/badge/github.com/luminariadev/raksa)](https://goreportcard.com/report/github.com/luminariadev/raksa)
 [![MCP Tools](https://img.shields.io/badge/MCP-61%20tools-6f42c1.svg)](docs/ARCHITECTURE.md)
 [![Web UI](https://img.shields.io/badge/Web%20UI-embedded%203--panel-0ea5e9.svg)](docs/ARCHITECTURE.md)
 [![Desktop](https://img.shields.io/badge/Desktop-Tauri%20v2-1f6feb.svg)](desktop/README.md)
